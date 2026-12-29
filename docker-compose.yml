@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: deployguard-postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-deployguard}
+      POSTGRES_USER: ${DB_USER:-deployguard}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-deployguard_local_only}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - deployguard-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-deployguard} -d ${DB_NAME:-deployguard}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: deployguard-redis
+    ports:
+      - "127.0.0.1:6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - deployguard-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  deployguard-postgres-data:
+  deployguard-redis-data:
