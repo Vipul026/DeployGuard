@@ -124,6 +124,8 @@ API documentation will be added in a later phase.
 - Keep integrations least-privileged and secrets outside source control.
 - Treat missing telemetry as unknown—not healthy.
 - Ship in small, tested, reviewable increments.
+- Ensure every operational decision is traceable, explainable, and governed by clear safeguards.
+- 
 
 ## Contributing
 
