@@ -16,3 +16,6 @@ Thanks for helping improve DeployGuard.
 - Keep API contracts backward-compatible where possible.
 - Treat unknown deployment health as unknown, never automatically healthy.
 - Any future remediation or rollback action must require explicit authorization and leave an audit record.
+
+
+Never expose secrets or passwords.
